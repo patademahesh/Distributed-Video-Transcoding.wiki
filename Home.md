@@ -39,13 +39,19 @@ The Algorithm is same as Dustin's solution but with some changes:
 6. Run below commands to change pure-ftpd init script
 
 `# sed -i 's#start() {#start() {\n\t/usr/sbin/pure-uploadscript -B -r /srv/CallUpload.sh#g' /etc/init.d/pure-ftpd`
+
 `# sed -i 's#stop() {#stop() {\n\tkillall -9 pure-uploadscript#g' /etc/init.d/pure-ftpd`
+
 7. start pure-ftp service
 8. Change Master/DB IP in all three scripts (MASTER_NODE variable)
 9. Make sure to change WORKERS variable in CallUpload.sh script(all servers hostname)
 10. start screen named master and run below command
+
 `# screen -S master`
+
 `# bash -x /srv/transcode-master.sh > /home/master.log  2>&1`
+
 11. start screen named nodes and run below command
+
 `# screen -S nodes`
 `# bash -x /srv/transcode-nodes.sh > /home/nodes.log  2>&1`

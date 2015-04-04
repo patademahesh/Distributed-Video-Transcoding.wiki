@@ -37,6 +37,7 @@ The Algorithm is same as Dustin's solution but with some changes:
 5. Create test user and set password
 `# useradd -m ftptest; passwd ftptest`
 6. Run below commands to change pure-ftpd init script
+
 `# sed -i 's#start() {#start() {\n\t/usr/sbin/pure-uploadscript -B -r /srv/CallUpload.sh#g' /etc/init.d/pure-ftpd`
 `# sed -i 's#stop() {#stop() {\n\tkillall -9 pure-uploadscript#g' /etc/init.d/pure-ftpd`
 7. start pure-ftp service

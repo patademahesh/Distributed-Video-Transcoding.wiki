@@ -39,6 +39,7 @@ The Algorithm is same as Dustin's solution but with some changes:
 6. Run below commands to change pure-ftpd init script
 
    `# sed -i 's#start() {#start() {\n\t/usr/sbin/pure-uploadscript -B -r /srv/CallUpload.sh#g' /etc/init.d/pure-ftpd`
+***
    `# sed -i 's#stop() {#stop() {\n\tkillall -9 pure-uploadscript#g' /etc/init.d/pure-ftpd`
 
 7. restart pure-ftp service

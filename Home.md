@@ -35,11 +35,12 @@ The Algorithm is same as Dustin's solution but with some changes:
 3. Change file permission to 755
 4. Install Pure-FTPD and change CallUploadscript directive to yes in /etc/pure-ftpd.conf file
 5. Create test user and set password
+
    `# useradd -m ftptest; passwd ftptest`
 6. Run below commands to change pure-ftpd init script
 
    `# sed -i 's#start() {#start() {\n\t/usr/sbin/pure-uploadscript -B -r /srv/CallUpload.sh#g' /etc/init.d/pure-ftpd`
-***
+
    `# sed -i 's#stop() {#stop() {\n\tkillall -9 pure-uploadscript#g' /etc/init.d/pure-ftpd`
 
 7. restart pure-ftp service
@@ -51,5 +52,6 @@ The Algorithm is same as Dustin's solution but with some changes:
    `# bash -x /srv/transcode-master.sh > /home/master.log  2>&1`
 
 11. start screen named nodes and run below command
+
    `# screen -S nodes`
    `# bash -x /srv/transcode-nodes.sh > /home/nodes.log  2>&1`

@@ -34,7 +34,7 @@ The Algorithm is same as Dustin's solution but with some changes:
 2. Download and copy all scripts to /srv directory
 3. Change file permission to 755
 4. Install Pure-FTPD and change CallUploadscript directive to yes in /etc/pure-ftpd.conf file
-5. Create test user and set password
+5. Create test user for FTP and set password
 
    `# useradd -m ftptest; passwd ftptest`
    
@@ -47,6 +47,8 @@ The Algorithm is same as Dustin's solution but with some changes:
 7. restart pure-ftp service
 8. Change Master/DB IP in all three scripts (MASTER_NODE variable)
 9. Make sure to change WORKERS variable in CallUpload.sh script(all servers hostname)
+10. Install mysql-server and create transcode database. Create transcode user with password same as username. Make sure user is able to connect from all of the worker nodes.
+11. 
 10. start screen named master and run below command
 
    `# screen -S master`
